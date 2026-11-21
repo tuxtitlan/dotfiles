@@ -163,8 +163,9 @@ fi
 
 # ----------------------------------------------------------- runtime defaults
 if command -v pyenv >/dev/null 2>&1; then
-  # Prefix match: any installed 3.13.x satisfies the default
-  pyenv versions --bare | grep -q '^3\.13\.' || { info "Installing Python 3.13 via pyenv..."; pyenv install -s 3.13; }
+  # Prefix match: any installed 3.13.x satisfies the default.
+  # Not `grep -q`: its early exit SIGPIPEs pyenv, and pipefail turns a match into a failure.
+  pyenv versions --bare | grep '^3\.13\.' >/dev/null || { info "Installing Python 3.13 via pyenv..."; pyenv install -s 3.13; }
   pyenv global 3.13   # modern pyenv resolves the prefix to the latest installed 3.13.x
 fi
 if [ -s "$HOME/.nvm/nvm.sh" ]; then
