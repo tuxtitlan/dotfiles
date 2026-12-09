@@ -162,9 +162,9 @@ fi
 
 # ----------------------------------------------------------- runtime defaults
 if command -v pyenv >/dev/null 2>&1; then
-  # Prefix match: any installed 3.13.x satisfies the default
-  pyenv versions --bare | grep -q '^3\.13\.' || { info "Installing Python 3.13 via pyenv..."; pyenv install -s 3.13; }
-  pyenv global 3.13   # modern pyenv resolves the prefix to the latest installed 3.13.x
+  # Prefix match: any installed 3.11.x satisfies the default
+  pyenv versions --bare | grep -q '^3\.11\.' || { info "Installing Python 3.11 via pyenv..."; pyenv install -s 3.11; }
+  pyenv global 3.11   # modern pyenv resolves the prefix to the latest installed 3.11.x
 fi
 if [ -s "$HOME/.nvm/nvm.sh" ]; then
   # nvm is a shell function — must be sourced before use in a script

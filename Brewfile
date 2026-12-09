@@ -4,6 +4,7 @@
 # not tracked here — VS Code Settings Sync owns them.
 
 tap "hashicorp/tap"
+tap "launchdarkly/tap"
 tap "snyk/tap"
 
 brew "bat"          # `cat` replacement (aliased in ~/.zsh_aliases)
@@ -17,6 +18,7 @@ brew "git-gui"
 brew "gnupg"
 brew "htop"
 brew "jq"
+brew "ldcli"        # LaunchDarkly CLI
 brew "mtr"
 brew "fastfetch"  # neofetch successor (neofetch archived upstream, formula removed)
 brew "pkgconf"
@@ -24,6 +26,7 @@ brew "poppler"
 brew "libpq"  # postgres client tools only (psql, pg_dump); no server
 brew "pyenv"
 brew "pyenv-virtualenv"
+brew "tcl-tk@8"     # pyenv-built Pythons link tkinter against it
 brew "tfenv"
 brew "zoxide"       # smart `cd` (`z`) — sourced by ~/.zshrc
 brew "snyk/tap/snyk"
