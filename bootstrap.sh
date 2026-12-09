@@ -74,6 +74,9 @@ fi
 info "Installing packages from Brewfile..."
 brew bundle --file="$DOTFILES/Brewfile"
 
+# TF_PLUGIN_CACHE_DIR (zshenv) must exist; Terraform won't create it
+mkdir -p "$HOME/.terraform.d/plugin-cache"
+
 # ---------------------------------------------------------------- zsh plugins
 # Prompt + plugins live in ~/.zsh — no framework. Clone each (or fast-forward
 # if already present). ~/.zshrc sources them by path.
