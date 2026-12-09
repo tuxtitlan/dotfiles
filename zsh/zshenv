@@ -1,4 +1,7 @@
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
+# One shared copy of each Terraform provider instead of one per module
+export TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
+
 # Machine-local overrides (untracked)
 [ -f "$HOME/.zshenv.local" ] && . "$HOME/.zshenv.local"
