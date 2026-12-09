@@ -5,7 +5,6 @@
 
 tap "hashicorp/tap"
 tap "snyk/tap"
-tap "withgraphite/tap"
 
 brew "bat"          # `cat` replacement (aliased in ~/.zsh_aliases)
 brew "ctop"
@@ -28,7 +27,6 @@ brew "pyenv-virtualenv"
 brew "tfenv"
 brew "zoxide"       # smart `cd` (`z`) — sourced by ~/.zshrc
 brew "snyk/tap/snyk"
-brew "withgraphite/tap/graphite"
 
 # nvm is deliberately absent: it installs via the official installer in
 # bootstrap.sh (matches the existing ~/.nvm layout; the brew formula does

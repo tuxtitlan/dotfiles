@@ -140,7 +140,6 @@ link zsh/p10k.zsh             "$HOME/.p10k.zsh"
 link git/gitconfig            "$HOME/.gitconfig"
 link git/gitignore_global     "$HOME/.gitignore_global"
 link config/gh/config.yml     "$HOME/.config/gh/config.yml"
-link config/graphite/aliases  "$HOME/.config/graphite/aliases"
 link config/htop/htoprc       "$HOME/.config/htop/htoprc"
 link config/neofetch/config.conf "$HOME/.config/neofetch/config.conf"
 

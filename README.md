@@ -28,7 +28,6 @@ The bootstrap is idempotent — re-run it any time. It:
 | `zsh/p10k.zsh` | `~/.p10k.zsh` | symlink |
 | `git/gitconfig`, `gitignore_global` | `~/.gitconfig`, `~/.gitignore_global` | symlink |
 | `config/gh/config.yml` | `~/.config/gh/config.yml` | symlink |
-| `config/graphite/aliases` | `~/.config/graphite/aliases` | symlink |
 | `config/htop/htoprc`, `config/neofetch/config.conf` | `~/.config/...` | symlink |
 | `claude/CLAUDE.md`, `claude/settings.json` | `~/.claude/...` | **seed** (copy once) |
 | `iterm2/profiles.json` | iTerm2 `DynamicProfiles/` | symlink (macOS; pending first manual export — see below) |
