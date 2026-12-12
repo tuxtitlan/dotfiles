@@ -23,6 +23,7 @@ brew "mtr"
 brew "fastfetch"  # neofetch successor (neofetch archived upstream, formula removed)
 brew "pkgconf"
 brew "poppler"
+brew "prek"         # pre-commit drop-in (Rust)
 brew "libpq"  # postgres client tools only (psql, pg_dump); no server
 brew "pyenv"
 brew "pyenv-virtualenv"
