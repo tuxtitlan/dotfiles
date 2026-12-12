@@ -18,7 +18,7 @@ The bootstrap is idempotent — re-run it any time. It:
 5. Installs nvm and Claude Code (official installers) and clones the Powerlevel10k prompt + zsh plugins into `~/.zsh` (no framework)
 6. Symlinks the configs below into place — existing real files are backed up once to `<name>.backup`
 7. macOS only: links the iTerm2 dynamic profile and applies [`macos/defaults.sh`](macos/defaults.sh)
-8. Sets runtime defaults: `pyenv global 3.13`, `nvm alias default v24.16.0`
+8. Sets runtime defaults: `pyenv global 3.11`, `nvm alias default v24.16.0`
 
 ## What's tracked
 
@@ -28,7 +28,6 @@ The bootstrap is idempotent — re-run it any time. It:
 | `zsh/p10k.zsh` | `~/.p10k.zsh` | symlink |
 | `git/gitconfig`, `gitignore_global` | `~/.gitconfig`, `~/.gitignore_global` | symlink |
 | `config/gh/config.yml` | `~/.config/gh/config.yml` | symlink |
-| `config/graphite/aliases` | `~/.config/graphite/aliases` | symlink |
 | `config/htop/htoprc`, `config/neofetch/config.conf` | `~/.config/...` | symlink |
 | `claude/CLAUDE.md`, `claude/settings.json` | `~/.claude/...` | **seed** (copy once) |
 | `iterm2/profiles.json` | iTerm2 `DynamicProfiles/` | symlink (macOS; pending first manual export — see below) |

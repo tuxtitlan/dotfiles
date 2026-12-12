@@ -74,6 +74,9 @@ fi
 info "Installing packages from Brewfile..."
 brew bundle --file="$DOTFILES/Brewfile"
 
+# TF_PLUGIN_CACHE_DIR (zshenv) must exist; Terraform won't create it
+mkdir -p "$HOME/.terraform.d/plugin-cache"
+
 # ---------------------------------------------------------------- zsh plugins
 # Prompt + plugins live in ~/.zsh — no framework. Clone each (or fast-forward
 # if already present). ~/.zshrc sources them by path.
@@ -140,7 +143,6 @@ link zsh/p10k.zsh             "$HOME/.p10k.zsh"
 link git/gitconfig            "$HOME/.gitconfig"
 link git/gitignore_global     "$HOME/.gitignore_global"
 link config/gh/config.yml     "$HOME/.config/gh/config.yml"
-link config/graphite/aliases  "$HOME/.config/graphite/aliases"
 link config/htop/htoprc       "$HOME/.config/htop/htoprc"
 link config/neofetch/config.conf "$HOME/.config/neofetch/config.conf"
 
@@ -163,10 +165,10 @@ fi
 
 # ----------------------------------------------------------- runtime defaults
 if command -v pyenv >/dev/null 2>&1; then
-  # Prefix match: any installed 3.13.x satisfies the default.
+  # Prefix match: any installed 3.11.x satisfies the default.
   # Not `grep -q`: its early exit SIGPIPEs pyenv, and pipefail turns a match into a failure.
-  pyenv versions --bare | grep '^3\.13\.' >/dev/null || { info "Installing Python 3.13 via pyenv..."; pyenv install -s 3.13; }
-  pyenv global 3.13   # modern pyenv resolves the prefix to the latest installed 3.13.x
+  pyenv versions --bare | grep '^3\.11\.' >/dev/null || { info "Installing Python 3.11 via pyenv..."; pyenv install -s 3.11; }
+  pyenv global 3.11   # modern pyenv resolves the prefix to the latest installed 3.11.x
 fi
 if [ -s "$HOME/.nvm/nvm.sh" ]; then
   # nvm is a shell function — must be sourced before use in a script
