@@ -15,8 +15,10 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OS="$(uname -s)"
 case "$OS" in
   Darwin) IS_MAC=1 ;;
-  Linux)  IS_MAC=0 ;;
-  *) echo "ERROR: unsupported OS: $OS (macOS and Linux only)" >&2; exit 1 ;;
+  Linux) IS_MAC=0 ;;
+  *)
+    echo "ERROR: unsupported OS: $OS (macOS and Linux only)" >&2; exit 1
+    ;;
 esac
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
@@ -67,8 +69,10 @@ BREW_INSTALL_COMMIT="280cbc9adffcbdef15dd1c9d991ef2d1dd7cfc9c"
 BREW_INSTALL_SHA256="f3e91784ffeda32bc397de7acc1154724cc47522a459c9ac656cca176eeba457"
 
 brew_env() {
-  if [ -x /opt/homebrew/bin/brew ]; then eval "$(/opt/homebrew/bin/brew shellenv)"
-  elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+  if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
   fi
 }
 
@@ -78,7 +82,8 @@ if ! command -v brew >/dev/null 2>&1; then
   installer="$(mktemp)"
   curl -fsSL "https://raw.githubusercontent.com/Homebrew/install/${BREW_INSTALL_COMMIT}/install.sh" -o "$installer"
   echo "${BREW_INSTALL_SHA256}  ${installer}" | shasum -a 256 -c - || {
-    echo "ERROR: Homebrew installer checksum mismatch — aborting." >&2; rm -f "$installer"; exit 1
+    echo "ERROR: Homebrew installer checksum mismatch — aborting." >&2
+    rm -f "$installer"; exit 1
   }
   NONINTERACTIVE=1 bash "$installer"
   rm -f "$installer"
@@ -89,9 +94,9 @@ fi
 # Trust every tap declared in the Brewfile so `brew bundle` runs non-interactively.
 if brew trust --help >/dev/null 2>&1; then
   info "Trusting third-party taps declared in Brewfile..."
-  grep -E '^[[:space:]]*tap[[:space:]]' "$DOTFILES/Brewfile" \
-    | sed -E 's/^[[:space:]]*tap[[:space:]]+"([^"]+)".*/\1/' \
-    | while read -r t; do brew trust --tap "$t"; done
+  grep -E '^[[:space:]]*tap[[:space:]]' "$DOTFILES/Brewfile" |
+    sed -E 's/^[[:space:]]*tap[[:space:]]+"([^"]+)".*/\1/' |
+    while read -r t; do brew trust --tap "$t"; done
 fi
 
 info "Installing packages from Brewfile..."
@@ -113,8 +118,8 @@ clone_or_update() {
     git clone --depth=1 "$url" "$dst"
   fi
 }
-clone_or_update https://github.com/romkatv/powerlevel10k.git             powerlevel10k
-clone_or_update https://github.com/zsh-users/zsh-autosuggestions.git     zsh-autosuggestions
+clone_or_update https://github.com/romkatv/powerlevel10k.git powerlevel10k
+clone_or_update https://github.com/zsh-users/zsh-autosuggestions.git zsh-autosuggestions
 clone_or_update https://github.com/zsh-users/zsh-syntax-highlighting.git zsh-syntax-highlighting
 
 # ------------------------------------------------------------------------ nvm
@@ -136,7 +141,9 @@ fi
 # link <repo-relative source> <absolute destination>
 link() {
   local src="$DOTFILES/$1" dst="$2"
-  [ -e "$src" ] || { info "skip $1 (not in repo)"; return 0; }
+  [ -e "$src" ] || {
+    info "skip $1 (not in repo)"; return 0
+  }
   mkdir -p "$(dirname "$dst")"
   if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then return 0; fi
   if [ -e "$dst" ] && [ ! -L "$dst" ]; then
@@ -159,22 +166,22 @@ seed() {
 }
 
 info "Linking dotfiles..."
-link zsh/zshrc                "$HOME/.zshrc"
-link zsh/zshenv               "$HOME/.zshenv"
-link zsh/zprofile             "$HOME/.zprofile"
-link zsh/p10k.zsh             "$HOME/.p10k.zsh"
-link git/gitconfig            "$HOME/.gitconfig"
-link git/gitignore_global     "$HOME/.gitignore_global"
-link config/gh/config.yml     "$HOME/.config/gh/config.yml"
-link config/htop/htoprc       "$HOME/.config/htop/htoprc"
+link zsh/zshrc "$HOME/.zshrc"
+link zsh/zshenv "$HOME/.zshenv"
+link zsh/zprofile "$HOME/.zprofile"
+link zsh/p10k.zsh "$HOME/.p10k.zsh"
+link git/gitconfig "$HOME/.gitconfig"
+link git/gitignore_global "$HOME/.gitignore_global"
+link config/gh/config.yml "$HOME/.config/gh/config.yml"
+link config/htop/htoprc "$HOME/.config/htop/htoprc"
 link config/neofetch/config.conf "$HOME/.config/neofetch/config.conf"
 
 # Claude Code files are seeded, not linked: the app rewrites settings.json at
 # runtime, and machine-local additions must not flow back into the repo.
-seed claude/CLAUDE.md      "$HOME/.claude/CLAUDE.md"
-seed claude/settings.json  "$HOME/.claude/settings.json"
+seed claude/CLAUDE.md "$HOME/.claude/CLAUDE.md"
+seed claude/settings.json "$HOME/.claude/settings.json"
 seed claude/statusline-command.sh "$HOME/.claude/statusline-command.sh"
-seed claude/keybindings.json "$HOME/.claude/keybindings.json"  # self-guarded: no-op while the file is untracked
+seed claude/keybindings.json "$HOME/.claude/keybindings.json" # self-guarded: no-op while the file is untracked
 
 # ----------------------------------------------------------------- macOS only
 if [ "$IS_MAC" = 1 ]; then
@@ -190,14 +197,21 @@ fi
 if command -v pyenv >/dev/null 2>&1; then
   # Prefix match: any installed 3.11.x satisfies the default.
   # Not `grep -q`: its early exit SIGPIPEs pyenv, and pipefail turns a match into a failure.
-  pyenv versions --bare | grep '^3\.11\.' >/dev/null || { info "Installing Python 3.11 via pyenv..."; pyenv install -s 3.11; }
-  pyenv global 3.11   # modern pyenv resolves the prefix to the latest installed 3.11.x
+  pyenv versions --bare | grep '^3\.11\.' >/dev/null || {
+    info "Installing Python 3.11 via pyenv..."
+    pyenv install -s 3.11
+  }
+  pyenv global 3.11 # modern pyenv resolves the prefix to the latest installed 3.11.x
 fi
 if [ -s "$HOME/.nvm/nvm.sh" ]; then
   # nvm is a shell function — must be sourced before use in a script
   set +u
+  # shellcheck source=/dev/null # nvm.sh is installed at runtime, outside the repo
   . "$HOME/.nvm/nvm.sh"
-  nvm version v24.16.0 >/dev/null 2>&1 || { info "Installing Node v24.16.0 via nvm..."; nvm install v24.16.0; }
+  nvm version v24.16.0 >/dev/null 2>&1 || {
+    info "Installing Node v24.16.0 via nvm..."
+    nvm install v24.16.0
+  }
   nvm alias default v24.16.0
   set -u
 fi
