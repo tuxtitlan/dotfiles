@@ -29,6 +29,29 @@ if [ "$IS_MAC" = 1 ]; then
     xcode-select --install || true
     until xcode-select -p >/dev/null 2>&1; do sleep 5; done
   fi
+
+  # Full Xcode: some Brewfile formulae (swiftlint) refuse to build with CLT only.
+  # Runs before Homebrew so its sudo also primes the NONINTERACTIVE installer.
+  XCODE_DEV="/Applications/Xcode.app/Contents/Developer"
+  if [ ! -x "$XCODE_DEV/usr/bin/xcodebuild" ]; then
+    info "Full Xcode is required (Brewfile formulae such as swiftlint). Opening the App Store..."
+    info "Install Xcode there; waiting for it to finish — Ctrl-C to abort."
+    open "macappstore://apps.apple.com/app/id497799835"
+    # The App Store placeholder bundle lacks xcodebuild until the install completes.
+    until [ -x "$XCODE_DEV/usr/bin/xcodebuild" ]; do sleep 10; done
+  fi
+  if [ "$(xcode-select -p 2>/dev/null)" != "$XCODE_DEV" ]; then
+    info "Selecting Xcode as the active developer directory (sudo)..."
+    sudo xcode-select -s "$XCODE_DEV"
+  fi
+  if ! xcodebuild -license check >/dev/null 2>&1; then
+    info "Accepting the Xcode license (sudo)..."
+    sudo xcodebuild -license accept
+  fi
+  if ! xcodebuild -checkFirstLaunchStatus >/dev/null 2>&1; then
+    info "Installing Xcode first-launch components (sudo)..."
+    sudo xcodebuild -runFirstLaunch
+  fi
 else
   for cmd in curl git; do
     command -v "$cmd" >/dev/null 2>&1 || {
