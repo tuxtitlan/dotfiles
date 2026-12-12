@@ -38,6 +38,7 @@ brew "snyk/tap/snyk"
 
 if OS.mac?
   brew "pinentry-mac"
+  brew "swiftlint"                              # builds from source: needs full Xcode.app, not just Command Line Tools
   cask "1password-cli"                          # `op` — 1Password CLI
   cask "font-meslo-for-powerline"               # powerline glyph font for the iTerm2 Cobalt2 profile / Powerlevel10k prompt
 end
