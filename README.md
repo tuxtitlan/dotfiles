@@ -12,7 +12,7 @@ cd ~/dev/dotfiles && ./bootstrap.sh
 The bootstrap is idempotent — re-run it any time. It:
 
 1. Detects the OS (macOS or Linux; anything else fails fast)
-2. Installs Xcode CLT (macOS) or checks for `curl`/`git` (Linux)
+2. Installs Xcode CLT (macOS) or checks for `curl`/`git` (Linux). On macOS it also requires the full Xcode app (needed by Brewfile formulae such as `swiftlint`): if missing, it opens the App Store and waits for the install, then may ask for a sudo password to select Xcode, accept its license, and run first-launch setup
 3. Installs Homebrew if missing — pinned installer, SHA256-verified
 4. Installs everything in [`Brewfile`](Brewfile) (`if OS.mac?` entries skipped on Linux)
 5. Installs nvm and Claude Code (official installers) and clones the Powerlevel10k prompt + zsh plugins into `~/.zsh` (no framework)
