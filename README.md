@@ -20,6 +20,12 @@ The bootstrap is idempotent — re-run it any time. It:
 7. macOS only: links the iTerm2 dynamic profile and applies [`macos/defaults.sh`](macos/defaults.sh)
 8. Sets runtime defaults: `pyenv global 3.11`, `nvm alias default v24.16.0`
 
+## Pre-commit hooks
+
+Hygiene, ShellCheck, shfmt and gitleaks run through [prek](https://github.com/j178/prek) per
+[`.pre-commit-config.yaml`](.pre-commit-config.yaml); prek itself comes from the Brewfile.
+Enable once per clone with `prek install`; check everything with `prek run --all-files`.
+
 ## What's tracked
 
 | Repo | Destination | Mode |

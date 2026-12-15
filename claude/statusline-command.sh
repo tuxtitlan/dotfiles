@@ -33,7 +33,7 @@ if [ -n "$remaining" ]; then
 fi
 
 # Ponytail level (flag file written by the ponytail plugin hooks)
-pt=$(tr -d '[:space:]' < "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.ponytail-active" 2>/dev/null)
+pt=$(tr -d '[:space:]' <"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.ponytail-active" 2>/dev/null)
 if [ -n "$pt" ] && [ "$pt" != "off" ]; then
   printf " \033[31mponytail:%s\033[0m" "$pt"
 fi
